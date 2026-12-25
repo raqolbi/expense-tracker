@@ -1,0 +1,35 @@
+{
+  "name": "@raqolbi/rupiah",
+  "version": "1.0.0",
+  "description": "Shows an amount in rupiah, and reads one that somebody has typed",
+  "keywords": ["rupiah", "currency", "indonesia"],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/raqolbi/expense-tracker.git",
+    "directory": "rupiah"
+  },
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": ["dist"],
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "node --test",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^7.1.2"
+  }
+}
