@@ -33,7 +33,7 @@ test("removing takes the number from the list, also when it shows one month", ()
 });
 
 test("looking does not save anything", () => {
-  for (const name of ["help", "list", "totals"]) assert.equal(run(understood(name), sample).entries, undefined);
+  for (const name of ["help", "list", "totals", "months"]) assert.equal(run(understood(name), sample).entries, undefined);
 });
 
 test("what we do not understand, we say", () => {

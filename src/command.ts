@@ -2,15 +2,15 @@ import { parseArgs } from "node:util";
 import { isDate, readEntry } from "./check.ts";
 import type { Entry } from "./entries.ts";
 import { readAmount } from "./money.ts";
+import { good, wrong, type Result } from "./result.ts";
 
 export type Command =
   | { name: "list"; month?: string }
   | { name: "totals"; month?: string }
+  | { name: "months" }
   | { name: "add"; entry: Entry }
   | { name: "remove"; number: number }
   | { name: "help" };
-
-export type ReadCommand = { ok: true; value: Command } | { ok: false; problem: string };
 
 export const HELP = `What you can do:
 
@@ -18,12 +18,11 @@ export const HELP = `What you can do:
   income Parents 1.500.000
   list
   totals --month 2026-12
+  months
   remove 3
 
 With add and income: --date 2026-12-25, otherwise it is today.
 With add: --note "a few words".`;
-
-const wrong = (problem: string): ReadCommand => ({ ok: false, problem });
 
 function readArgs(args: string[]) {
   return parseArgs({
@@ -39,7 +38,7 @@ function readArgs(args: string[]) {
 }
 
 // today comes from outside, so that a test can decide which day it is.
-export function readCommand(args: string[], today: string): ReadCommand {
+export function readCommand(args: string[], today: string): Result<Command> {
   let read;
   try {
     read = readArgs(args);
@@ -51,13 +50,14 @@ export function readCommand(args: string[], today: string): ReadCommand {
 
   switch (name) {
     case "help":
-      return { ok: true, value: { name } };
+    case "months":
+      return good({ name });
 
     case "list":
     case "totals":
-      if (values.month === undefined) return { ok: true, value: { name } };
+      if (values.month === undefined) return good({ name });
       if (!isDate(`${values.month}-01`)) return wrong("A month looks like this: 2026-12");
-      return { ok: true, value: { name, month: values.month } };
+      return good({ name, month: values.month });
 
     case "add":
     case "income": {
@@ -70,12 +70,12 @@ export function readCommand(args: string[], today: string): ReadCommand {
           ? { type: "income", date, from: text, amount: amount.value }
           : { type: "expense", date, what: text, amount: amount.value, kind: values.kind, note: values.note },
       );
-      return entry.ok ? { ok: true, value: { name: "add", entry: entry.value } } : wrong(`This entry ${entry.problem}.`);
+      return entry.ok ? good({ name: "add", entry: entry.value }) : wrong(`This entry ${entry.problem}.`);
     }
 
     case "remove": {
       const number = Number(rest[0]);
-      return Number.isInteger(number) && number > 0 ? { ok: true, value: { name, number } } : wrong("Which one? For example: remove 3");
+      return Number.isInteger(number) && number > 0 ? good({ name, number }) : wrong("Which one? For example: remove 3");
     }
 
     default:

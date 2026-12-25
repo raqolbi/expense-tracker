@@ -1,6 +1,6 @@
 import { KINDS, NAMES, type Entry } from "./entries.ts";
 import { rupiah } from "./money.ts";
-import { balance, effect, spentOn } from "./totals.ts";
+import { balance, effect, perMonth, spentOn } from "./totals.ts";
 
 export function describe(entry: Entry): string {
   switch (entry.type) {
@@ -26,4 +26,11 @@ export function list(entries: Entry[], month = ""): string {
 export function totals(entries: Entry[]): string {
   const kinds = KINDS.map((kind) => `${NAMES[kind].padEnd(12)}${rupiah(spentOn(entries, kind)).padStart(14)}`);
   return [...kinds, `${"Left".padEnd(12)}${rupiah(balance(entries)).padStart(14)}`].join("\n");
+}
+
+export function months(entries: Entry[]): string {
+  return [...perMonth(entries)]
+    .toSorted(([a], [b]) => a.localeCompare(b))
+    .map(([month, entries]) => `${month}  ${rupiah(balance(entries)).padStart(14)}`)
+    .join("\n");
 }

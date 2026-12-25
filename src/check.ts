@@ -1,6 +1,5 @@
 import { KINDS, type Entry, type Kind } from "./entries.ts";
-
-export type ReadEntry = { ok: true; value: Entry } | { ok: false; problem: string };
+import { good, wrong, type Result } from "./result.ts";
 
 const isObject = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value);
@@ -18,9 +17,7 @@ export function isDate(value: unknown): value is string {
   return !Number.isNaN(date.getTime()) && date.toISOString().startsWith(value);
 }
 
-export function readEntry(value: unknown): ReadEntry {
-  const wrong = (problem: string): ReadEntry => ({ ok: false, problem });
-
+export function readEntry(value: unknown): Result<Entry> {
   if (!isObject(value)) return wrong("is not an object");
   const { type, date, amount, what, from, kind, note } = value;
   if (!isDate(date)) return wrong("has no valid date");
@@ -28,14 +25,14 @@ export function readEntry(value: unknown): ReadEntry {
 
   if (type === "income") {
     if (!isText(from)) return wrong("does not say who the money is from");
-    return { ok: true, value: { type, date, from, amount } };
+    return good({ type, date, from, amount });
   }
   if (type === "expense") {
     if (!isText(what)) return wrong("does not say what it was for");
     if (!isKind(kind)) return wrong(`has to be one of these kinds: ${KINDS.join(", ")}`);
-    if (note === undefined) return { ok: true, value: { type, date, what, amount, kind } };
+    if (note === undefined) return good({ type, date, what, amount, kind });
     if (!isText(note)) return wrong("has a note that is not a text");
-    return { ok: true, value: { type, date, what, amount, kind, note } };
+    return good({ type, date, what, amount, kind, note });
   }
   return wrong("is not an expense and not an income");
 }

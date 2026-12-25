@@ -1,6 +1,6 @@
 import { HELP, type Command } from "./command.ts";
 import type { Entry } from "./entries.ts";
-import { describe, list, totals } from "./show.ts";
+import { describe, list, months, totals } from "./show.ts";
 
 export type Outcome = {
   text: string;
@@ -18,6 +18,8 @@ export function run(command: Command, entries: Entry[]): Outcome {
       return { text: list(entries, command.month) || "Nothing yet." };
     case "totals":
       return { text: totals(inMonth(entries, command.month)) };
+    case "months":
+      return { text: months(entries) || "Nothing yet." };
     case "add":
       return { text: `Written down: ${describe(command.entry)}`, entries: [...entries, command.entry] };
     case "remove": {
