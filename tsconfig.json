@@ -12,7 +12,8 @@
 
     // For a recent Node.js
     "target": "esnext",
-    "module": "nodenext"
+    "module": "nodenext",
+    "types": ["node"]
   },
   "include": ["src"]
 }
