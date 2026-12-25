@@ -11,9 +11,15 @@ export function describe(entry: Entry): string {
   }
 }
 
-export function list(entries: Entry[]): string {
+// The number in front is the one that `remove` wants, so it does not change when you look at one month.
+export function list(entries: Entry[], month = ""): string {
   return entries
-    .map((entry) => `${entry.date}  ${describe(entry).padEnd(24)}${rupiah(effect(entry)).padStart(14)}`)
+    .map((entry, index) => ({ entry, number: index + 1 }))
+    .filter(({ entry }) => entry.date.startsWith(month))
+    .map(({ entry, number }) => {
+      const amount = rupiah(effect(entry)).padStart(14);
+      return `${String(number).padStart(3)}  ${entry.date}  ${describe(entry).padEnd(24)}${amount}`;
+    })
     .join("\n");
 }
 

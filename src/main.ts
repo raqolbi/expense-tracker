@@ -1,14 +1,18 @@
-import { sample } from "./sample.ts";
-import { list, totals } from "./show.ts";
+#!/usr/bin/env node
+import { readCommand } from "./command.ts";
+import { run } from "./run.ts";
 import { load, save } from "./store.ts";
 
-const PATH = "money.json";
+const PATH = process.env.MONEY_FILE ?? "money.json";
+const today = new Date().toLocaleDateString("sv-SE"); // the Swedish way is 2026-12-25
 
-const entries = await load(PATH);
-if (entries.length === 0) {
-  await save(PATH, sample);
-  console.log("Saved the example. Run me again.");
+const command = readCommand(process.argv.slice(2), today);
+
+if (command.ok) {
+  const { text, entries } = run(command.value, await load(PATH));
+  if (entries) await save(PATH, entries);
+  console.log(text);
 } else {
-  console.log(list(entries));
-  console.log(totals(entries));
+  console.error(command.problem);
+  process.exitCode = 1;
 }

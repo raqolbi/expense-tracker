@@ -2,6 +2,9 @@
   "name": "expense-tracker",
   "private": true,
   "type": "module",
+  "bin": {
+    "money": "src/main.ts"
+  },
   "scripts": {
     "check": "tsc"
   },
