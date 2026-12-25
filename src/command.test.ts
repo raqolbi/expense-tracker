@@ -52,3 +52,13 @@ test("what we do not understand, we say", () => {
     assert.match(command.problem, problem);
   }
 });
+
+test("changing an amount leaves everything else as it was", () => {
+  const { entries } = run(understood("change", "3", "--amount", "30.000"), sample);
+  assert.deepEqual(entries?.[2], { ...sample[2], amount: 30000 });
+  assert.equal(entries?.length, sample.length);
+  assert.equal(sample[2]?.amount, 28000);
+  for (const args of [["change", "3"], ["change", "3", "--amount", "x"], ["change", "3", "--date", "today"], ["change"]]) {
+    assert.equal(readCommand(args, TODAY).ok, false, args.join(" "));
+  }
+});

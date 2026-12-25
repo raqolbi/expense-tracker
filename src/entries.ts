@@ -24,3 +24,6 @@ export type Income = {
 };
 
 export type Entry = Expense | Income;
+
+// What may be corrected afterwards: whatever an expense and an income both have.
+export type Changes = Partial<Pick<Entry, "date" | "amount">>;

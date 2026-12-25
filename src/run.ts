@@ -27,5 +27,11 @@ export function run(command: Command, entries: Entry[]): Outcome {
       if (!entry) return { text: `There is no number ${command.number}.` };
       return { text: `Removed: ${describe(entry)}`, entries: entries.toSpliced(command.number - 1, 1) };
     }
+    case "change": {
+      const entry = entries[command.number - 1];
+      if (!entry) return { text: `There is no number ${command.number}.` };
+      const changed: Entry = { ...entry, ...command.changes };
+      return { text: `Changed: ${describe(changed)}`, entries: entries.with(command.number - 1, changed) };
+    }
   }
 }
