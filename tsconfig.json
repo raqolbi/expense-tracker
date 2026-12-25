@@ -1,9 +1,18 @@
 {
   "compilerOptions": {
+    // How strict
     "strict": true,
     "noUncheckedIndexedAccess": true,
+
+    // Only check. Node.js runs the .ts files itself.
     "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
+
+    // For a recent Node.js
     "target": "esnext",
     "module": "nodenext"
-  }
+  },
+  "include": ["src"]
 }

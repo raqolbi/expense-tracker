@@ -6,7 +6,7 @@ It belongs to the series *TypeScript from Scratch* on [raqolbi.my.id](https://ra
 
 ```sh
 npm install
-node expenses.ts
+node src/main.ts
 npm run check
 ```
 
