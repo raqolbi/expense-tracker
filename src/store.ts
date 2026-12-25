@@ -1,9 +1,11 @@
 import { readFile, rename, writeFile } from "node:fs/promises";
+import { readEntries } from "./check.ts";
 import type { Entry } from "./entries.ts";
 
 export async function load(path: string): Promise<Entry[]> {
   try {
-    return JSON.parse(await readFile(path, "utf8"));
+    const data: unknown = JSON.parse(await readFile(path, "utf8"));
+    return readEntries(data);
   } catch (error) {
     // No file yet: this is the first time.
     if (error instanceof Error && "code" in error && error.code === "ENOENT") return [];
