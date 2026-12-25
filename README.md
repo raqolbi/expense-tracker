@@ -39,6 +39,7 @@ The page remembers its own list, in the storage of that browser. It does not sha
 | `web/` | the page |
 | `moving/` | a small JavaScript project, before and after |
 | `rupiah/` | an npm package of its own |
+| `review/` | a piece of generated code, and what is left of it after a review |
 
 `npm run check` checks the types, `npm test` runs the tests, and `npm run build` makes the page.
 
