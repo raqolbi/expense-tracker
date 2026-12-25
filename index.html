@@ -12,6 +12,20 @@
       <h1>Where did it go?</h1>
       <p class="left">Left: <strong id="left"></strong></p>
 
+      <form id="form">
+        <fieldset>
+          <legend>What happened?</legend>
+          <label><input type="radio" name="type" value="expense" checked /> I spent something</label>
+          <label><input type="radio" name="type" value="income" /> I got something</label>
+        </fieldset>
+        <label><span id="question"></span> <input name="text" required /></label>
+        <label>How much? <input name="amount" inputmode="numeric" placeholder="28.000" required /></label>
+        <label>When? <input name="date" type="date" required /></label>
+        <label id="kind">What kind? <select name="kind"></select></label>
+        <button>Write it down</button>
+        <p id="problem" role="alert"></p>
+      </form>
+
       <h2>Per kind</h2>
       <ul id="kinds"></ul>
 
