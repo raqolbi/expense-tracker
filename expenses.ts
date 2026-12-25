@@ -1,8 +1,11 @@
+const KINDS = ["food", "transport", "rent"] as const;
+type Kind = (typeof KINDS)[number];
+
 type Expense = {
   date: string;
   what: string;
   amount: number;
-  kind: string;
+  kind: Kind;
   note?: string;
 };
 
@@ -31,13 +34,19 @@ function largest(expenses: Expense[]): Expense | undefined {
 
 const sum = (expenses: Expense[]) => expenses.reduce((total, expense) => total + expense.amount, 0);
 
-const ofKind = (kind: string) => expenses.filter((expense) => expense.kind === kind);
+const ofKind = (kind: Kind) => expenses.filter((expense) => expense.kind === kind);
 
 console.log(expenses.map(line).join("\n"));
 console.log(`Together: ${rupiah(sum(expenses))}`);
 
-for (const kind of ["food", "transport", "rent"]) {
-  console.log(`${kind}: ${rupiah(sum(ofKind(kind)))}`);
+const NAMES: Record<Kind, string> = {
+  food: "Food",
+  transport: "Transport",
+  rent: "Rent",
+};
+
+for (const kind of KINDS) {
+  console.log(`${NAMES[kind]}: ${rupiah(sum(ofKind(kind)))}`);
 }
 
 const most = largest(ofKind("food"));
