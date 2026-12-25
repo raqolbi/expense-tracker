@@ -8,6 +8,8 @@
   "scripts": {
     "check": "tsc",
     "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
     "test": "node --test"
   },
   "devDependencies": {

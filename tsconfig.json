@@ -18,5 +18,5 @@
     // For the page in web/
     "lib": ["esnext", "dom"]
   },
-  "include": ["src", "web"]
+  "include": ["src", "web", "vite.config.ts"]
 }
