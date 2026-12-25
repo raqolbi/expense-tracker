@@ -1,16 +1,14 @@
-const budget = 50000;
-
-const lunch = 28000;
-const bus = 7000;
-const coffee = 32000;
-const total = lunch + bus + coffee;
-
-console.log(`Spent today: ${total}`);
-
-if (total > budget) {
-  console.log(`That is ${total - budget} too much.`);
-} else if (total === budget) {
-  console.log("Exactly enough.");
-} else {
-  console.log(`There is ${budget - total} left.`);
+function rupiah(amount: number): string {
+  return `Rp ${amount.toLocaleString("id-ID")}`;
 }
+
+function verdict(total: number, budget: number): string {
+  if (total > budget) return `That is ${rupiah(total - budget)} too much.`;
+  if (total === budget) return "Exactly enough.";
+  return `There is ${rupiah(budget - total)} left.`;
+}
+
+const total = 28000 + 7000 + 32000;
+
+console.log(`Spent today: ${rupiah(total)}`);
+console.log(verdict(total, 50000));
