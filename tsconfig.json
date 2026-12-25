@@ -13,7 +13,10 @@
     // For a recent Node.js
     "target": "esnext",
     "module": "nodenext",
-    "types": ["node"]
+    "types": ["node"],
+
+    // For the page in web/
+    "lib": ["esnext", "dom"]
   },
-  "include": ["src"]
+  "include": ["src", "web"]
 }
