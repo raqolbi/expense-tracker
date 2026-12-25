@@ -1,25 +1,37 @@
+type Expense = {
+  date: string;
+  what: string;
+  amount: number;
+  kind: string;
+};
+
+const expenses: Expense[] = [
+  { date: "2026-12-01", what: "Room", amount: 800000, kind: "rent" },
+  { date: "2026-12-02", what: "Rice and eggs", amount: 28000, kind: "food" },
+  { date: "2026-12-02", what: "Bus", amount: 7000, kind: "transport" },
+  { date: "2026-12-02", what: "Coffee with Sari", amount: 32000, kind: "food" },
+  { date: "2026-12-05", what: "Motorbike taxi", amount: 15000, kind: "transport" },
+  { date: "2026-12-07", what: "Fried noodles", amount: 18000, kind: "food" },
+  { date: "2026-12-19", what: "Train home", amount: 90000, kind: "transport" },
+];
+
 function rupiah(amount: number): string {
   return `Rp ${amount.toLocaleString("id-ID")}`;
 }
 
-function sum(amounts: number[]): number {
+function line(expense: Expense): string {
+  return `${expense.date}  ${expense.what.padEnd(18)}${rupiah(expense.amount).padStart(12)}`;
+}
+
+function sum(expenses: Expense[]): number {
   let total = 0;
-  for (const amount of amounts) {
-    total += amount;
+  for (const expense of expenses) {
+    total += expense.amount;
   }
   return total;
 }
 
-function verdict(total: number, budget: number): string {
-  if (total > budget) return `That is ${rupiah(total - budget)} too much.`;
-  if (total === budget) return "Exactly enough.";
-  return `There is ${rupiah(budget - total)} left.`;
+for (const expense of expenses) {
+  console.log(line(expense));
 }
-
-const amounts = [28000, 7000, 32000];
-
-for (const amount of amounts) {
-  console.log(rupiah(amount));
-}
-console.log(`Spent today: ${rupiah(sum(amounts))}`);
-console.log(verdict(sum(amounts), 50000));
+console.log(`Together: ${rupiah(sum(expenses))}`);
