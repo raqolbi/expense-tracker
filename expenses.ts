@@ -23,15 +23,13 @@ function line(expense: Expense): string {
   return `${expense.date}  ${expense.what.padEnd(18)}${rupiah(expense.amount).padStart(12)}`;
 }
 
-function sum(expenses: Expense[]): number {
-  let total = 0;
-  for (const expense of expenses) {
-    total += expense.amount;
-  }
-  return total;
-}
+const sum = (expenses: Expense[]) => expenses.reduce((total, expense) => total + expense.amount, 0);
 
-for (const expense of expenses) {
-  console.log(line(expense));
-}
+const ofKind = (kind: string) => expenses.filter((expense) => expense.kind === kind);
+
+console.log(expenses.map(line).join("\n"));
 console.log(`Together: ${rupiah(sum(expenses))}`);
+
+for (const kind of ["food", "transport", "rent"]) {
+  console.log(`${kind}: ${rupiah(sum(ofKind(kind)))}`);
+}
